@@ -134,7 +134,7 @@ const translations = {
     "awards.label": "Reviewer recognition",
     "awards.icml.line": "ICML 2026 <span class=\"highlight-badge highlight-badge-inline\">Silver Reviewer</span>",
     "awards.icml.body": "Recognized for review quality, based on Area Chair evaluations.",
-    "awards.service": "Reviewer for NeurIPS 2026 and AAAI 2027.",
+    "awards.service": "Reviewer for NeurIPS 2026, AAAI 2027 and ICML 2027.",
     "contact.kicker": "Contact",
     "contact.title": "Let’s connect on state‑space models, long‑context memory, and efficient inference.",
     "contact.email": "dsong25@gmu.edu",
@@ -273,7 +273,7 @@ const translations = {
     "awards.label": "审稿荣誉",
     "awards.icml.line": "ICML 2026 <span class=\"highlight-badge highlight-badge-inline\">Silver Reviewer</span>",
     "awards.icml.body": "审稿质量获得领域主席（Area Chairs）认可。",
-    "awards.service": "担任 NeurIPS 2026 与 AAAI 2027 审稿人。",
+    "awards.service": "担任 NeurIPS 2026、AAAI 2027 与 ICML 2027 审稿人。",
     "contact.kicker": "联系",
     "contact.title": "欢迎交流状态空间模型、长上下文记忆与高效推理。",
     "contact.email": "dsong25@gmu.edu",
@@ -463,8 +463,6 @@ const portraitPlate = {
   duration: 0,
   frame: 0,
 };
-const PLATE_EDGE_LAYERS = 12;
-const PLATE_HALF_THICKNESS = 5;
 const PLATE_SPIN_BOOST = 1260;
 const PLATE_MAX_SPEED = 3600;
 
@@ -478,21 +476,6 @@ function resetPortraitInteraction() {
   portraitRing.classList.remove("is-pressed");
 }
 
-function buildPlateEdge() {
-  // Stacked discs between the two faces form the rim seen when the plate turns side-on.
-  for (let i = 0; i < PLATE_EDGE_LAYERS; i += 1) {
-    const t = i / (PLATE_EDGE_LAYERS - 1);
-    const z = (t * 2 - 1) * (PLATE_HALF_THICKNESS - 0.5);
-    const shade = 86 - Math.round(10 * Math.sin(Math.PI * t));
-    const layer = document.createElement("span");
-    layer.className = "portrait-edge";
-    layer.setAttribute("aria-hidden", "true");
-    layer.style.transform = `translateZ(${z.toFixed(2)}px)`;
-    layer.style.background = `hsl(214 10% ${shade}%)`;
-    portraitRing.insertBefore(layer, portraitRing.querySelector(".portrait-back"));
-  }
-}
-
 function plateEase(progress) {
   return 1 - (1 - progress) ** 4;
 }
@@ -504,8 +487,12 @@ function plateVelocity(now) {
 }
 
 function renderPlate(angle) {
-  const facing = Math.abs(Math.cos((angle * Math.PI) / 180));
+  const radians = (angle * Math.PI) / 180;
+  const facing = Math.abs(Math.cos(radians));
+  // Show the rim only near edge-on; face-on it would otherwise bleed through the faces.
+  const rim = Math.min(1, Math.max(0, (Math.abs(Math.sin(radians)) - 0.8) / 0.15));
   portraitRing.style.setProperty("--portrait-spin", `${angle.toFixed(2)}deg`);
+  portraitRing.style.setProperty("--portrait-rim", rim.toFixed(3));
   portraitStage.style.setProperty("--portrait-floor-scale", (0.32 + 0.68 * facing).toFixed(3));
 }
 
@@ -557,8 +544,6 @@ function spinPlate(direction) {
 const portraitStage = portraitRing ? portraitRing.closest(".portrait-stage") : null;
 
 if (portraitRing && portraitStage) {
-  buildPlateEdge();
-
   portraitRing.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch" || prefersReducedMotion.matches) return;
 
