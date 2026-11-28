@@ -455,16 +455,20 @@ window.addEventListener("keydown", (event) => {
   if (event.key === "Escape") hideEmailPopover();
 });
 
+// The plate is driven as a 3D orientation (unit quaternion [w, x, y, z]) so a
+// click anywhere can tip it about any in-plane axis through its centre.
+const IDENTITY_QUAT = [1, 0, 0, 0];
+const PLATE_SPIN_BOOST = 1260; // deg/s added by one click
+const PLATE_MAX_SPEED = 3600; // deg/s cap (10 turns a second)
 const portraitPlate = {
-  angle: 0,
-  from: 0,
-  to: 0,
+  q: IDENTITY_QUAT,
+  q0: IDENTITY_QUAT,
+  axis: [0, 1, 0],
+  total: 0,
   startTime: 0,
   duration: 0,
   frame: 0,
 };
-const PLATE_SPIN_BOOST = 1260;
-const PLATE_MAX_SPEED = 3600;
 
 function resetPortraitInteraction() {
   if (!portraitRing) return;
@@ -476,30 +480,84 @@ function resetPortraitInteraction() {
   portraitRing.classList.remove("is-pressed");
 }
 
+function quatFromAxisAngle(axis, degrees) {
+  const half = (degrees * Math.PI) / 360;
+  const s = Math.sin(half);
+  return [Math.cos(half), axis[0] * s, axis[1] * s, axis[2] * s];
+}
+
+function quatMultiply(a, b) {
+  return [
+    a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3],
+    a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
+    a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1],
+    a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0],
+  ];
+}
+
+function quatSlerpToIdentity(q, t) {
+  // Shortest path back to the upright, face-forward orientation.
+  const start = q[0] < 0 ? q.map((v) => -v) : q;
+  const cosHalf = Math.min(1, start[0]);
+  const half = Math.acos(cosHalf);
+  if (half < 1e-5) return IDENTITY_QUAT;
+  const sinHalf = Math.sin(half);
+  const a = Math.sin((1 - t) * half) / sinHalf;
+  const b = Math.sin(t * half) / sinHalf;
+  return [a * start[0] + b, a * start[1], a * start[2], a * start[3]];
+}
+
+function quatRotate(q, v) {
+  const p = quatMultiply(quatMultiply(q, [0, v[0], v[1], v[2]]), [q[0], -q[1], -q[2], -q[3]]);
+  return [p[1], p[2], p[3]];
+}
+
 function plateEase(progress) {
   return 1 - (1 - progress) ** 4;
 }
 
-function plateVelocity(now) {
-  if (!portraitPlate.frame) return 0;
+function plateAngularVelocity(now) {
+  if (!portraitPlate.frame) return [0, 0];
   const progress = Math.min(1, (now - portraitPlate.startTime) / portraitPlate.duration);
-  return ((portraitPlate.to - portraitPlate.from) * 4 * (1 - progress) ** 3) / (portraitPlate.duration / 1000);
+  const speed = (portraitPlate.total * 4 * (1 - progress) ** 3) / (portraitPlate.duration / 1000);
+  return [portraitPlate.axis[0] * speed, portraitPlate.axis[1] * speed];
 }
 
-function renderPlate(angle) {
-  const radians = (angle * Math.PI) / 180;
-  const facing = Math.abs(Math.cos(radians));
+function renderPlate(q) {
+  const w = Math.max(-1, Math.min(1, q[0]));
+  const angle = (2 * Math.acos(w) * 180) / Math.PI;
+  const s = Math.sqrt(Math.max(0, 1 - w * w));
+  const axis = s < 1e-6 ? [0, 0, 1] : [q[1] / s, q[2] / s, q[3] / s];
+  const normal = quatRotate(q, [0, 0, 1]);
+  const edgeOn = Math.sqrt(Math.max(0, 1 - normal[2] * normal[2]));
   // Show the rim only near edge-on; face-on it would otherwise bleed through the faces.
-  const rim = Math.min(1, Math.max(0, (Math.abs(Math.sin(radians)) - 0.8) / 0.15));
-  portraitRing.style.setProperty("--portrait-spin", `${angle.toFixed(2)}deg`);
+  const rim = Math.min(1, Math.max(0, (edgeOn - 0.8) / 0.15));
+  // Lay the rim across the line of sight so it is what faces the viewer when edge-on.
+  const view = quatRotate([q[0], -q[1], -q[2], -q[3]], [0, 0, 1]);
+  const rimAngle = (-Math.atan2(-view[1], view[0]) * 180) / Math.PI;
+
+  portraitRing.style.setProperty(
+    "--portrait-orient",
+    `rotate3d(${axis[0].toFixed(5)}, ${axis[1].toFixed(5)}, ${axis[2].toFixed(5)}, ${angle.toFixed(3)}deg)`,
+  );
   portraitRing.style.setProperty("--portrait-rim", rim.toFixed(3));
-  portraitStage.style.setProperty("--portrait-floor-scale", (0.32 + 0.68 * facing).toFixed(3));
+  portraitRing.style.setProperty("--portrait-rim-angle", `${rimAngle.toFixed(2)}deg`);
+  portraitStage.style.setProperty(
+    "--portrait-floor-scale",
+    Math.max(0.32, Math.sqrt(Math.max(0, 1 - normal[0] * normal[0]))).toFixed(3),
+  );
 }
 
 function stepPlate(now) {
   const progress = Math.min(1, (now - portraitPlate.startTime) / portraitPlate.duration);
-  portraitPlate.angle = portraitPlate.from + (portraitPlate.to - portraitPlate.from) * plateEase(progress);
-  renderPlate(portraitPlate.angle);
+  const eased = plateEase(progress);
+  // Spin about the push axis while easing any leftover tilt back to upright,
+  // so the plate always lands face-forward and the right way up.
+  portraitPlate.q = quatMultiply(
+    quatFromAxisAngle(portraitPlate.axis, portraitPlate.total * eased),
+    quatSlerpToIdentity(portraitPlate.q0, eased),
+  );
+  renderPlate(portraitPlate.q);
 
   if (progress < 1) {
     portraitPlate.frame = requestAnimationFrame(stepPlate);
@@ -508,34 +566,45 @@ function stepPlate(now) {
 
   // Land exactly face-on, then hand the transform back to the hover transition.
   portraitPlate.frame = 0;
-  portraitPlate.angle = 0;
-  renderPlate(0);
+  portraitPlate.q = IDENTITY_QUAT;
+  renderPlate(IDENTITY_QUAT);
   requestAnimationFrame(() => {
     portraitStage.classList.remove("is-spinning");
   });
 }
 
-function spinPlate(direction) {
+function spinPlate(pushX, pushY) {
   if (!portraitRing || prefersReducedMotion.matches) return;
 
-  const now = performance.now();
-  const currentSpeed = plateVelocity(now);
-  let speed = currentSpeed + direction * PLATE_SPIN_BOOST;
-  speed = Math.max(-PLATE_MAX_SPEED, Math.min(PLATE_MAX_SPEED, speed));
-  if (Math.abs(speed) < 360) speed = direction * PLATE_SPIN_BOOST;
-
-  const from = portraitPlate.angle;
-  const glide = Math.min(4.6, Math.max(1.8, 1.4 + Math.abs(speed) / 1300));
-  let to = Math.round((from + (speed * glide) / 4) / 360) * 360;
-  if (Math.sign(to - from) !== Math.sign(speed) || Math.abs(to - from) < 360) {
-    to = (Math.floor(from / 360) + (speed > 0 ? 1 : 0)) * 360 + Math.sign(speed) * 360;
+  // Pushing a point away from the viewer turns the plate about the in-plane
+  // axis perpendicular to that point's offset from the centre.
+  let length = Math.hypot(pushX, pushY);
+  if (length < 0.04) {
+    pushX = 1;
+    pushY = 0;
+    length = 1;
   }
+  const kick = [(-pushY / length) * PLATE_SPIN_BOOST, (pushX / length) * PLATE_SPIN_BOOST];
 
-  portraitPlate.from = from;
-  portraitPlate.to = to;
+  const now = performance.now();
+  const current = plateAngularVelocity(now);
+  let omega = [current[0] + kick[0], current[1] + kick[1]];
+  let speed = Math.hypot(omega[0], omega[1]);
+  if (speed < 360) {
+    omega = kick;
+    speed = PLATE_SPIN_BOOST;
+  }
+  speed = Math.min(PLATE_MAX_SPEED, speed);
+
+  const glide = Math.min(4.6, Math.max(1.8, 1.4 + speed / 1300));
+  const total = Math.max(360, Math.round((speed * glide) / 4 / 360) * 360);
+
+  portraitPlate.q0 = portraitPlate.q;
+  portraitPlate.axis = [omega[0] / Math.hypot(...omega), omega[1] / Math.hypot(...omega), 0];
+  portraitPlate.total = total;
   portraitPlate.startTime = now;
-  // Keep the speed continuous at the moment of the click: v0 = 4 * distance / duration.
-  portraitPlate.duration = Math.min(5200, Math.max(1400, (4 * Math.abs(to - from) * 1000) / Math.abs(speed)));
+  // Keep the click's speed: the eased spin starts at 4 * total / duration.
+  portraitPlate.duration = Math.min(5200, Math.max(1400, (4 * total * 1000) / speed));
 
   portraitStage.classList.add("is-spinning");
   if (!portraitPlate.frame) portraitPlate.frame = requestAnimationFrame(stepPlate);
@@ -572,15 +641,17 @@ if (portraitRing && portraitStage) {
 
   portraitRing.addEventListener("click", (event) => {
     const bounds = portraitStage.getBoundingClientRect();
-    const fromCenter = event.clientX - (bounds.left + bounds.width / 2);
-    // Pressing the right half pushes that side away from the viewer, like flicking a plate.
-    spinPlate(fromCenter >= 0 ? 1 : -1);
+    const radius = bounds.width / 2;
+    spinPlate(
+      (event.clientX - (bounds.left + radius)) / radius,
+      (event.clientY - (bounds.top + radius)) / radius,
+    );
   });
 
   portraitRing.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
-    spinPlate(1);
+    spinPlate(1, 0);
   });
 }
 

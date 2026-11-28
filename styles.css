@@ -666,7 +666,7 @@ h3 {
   --portrait-shadow-y: 7px;
   --portrait-tilt-x: 0deg;
   --portrait-tilt-y: 0deg;
-  --portrait-spin: 0deg;
+  --portrait-orient: rotate3d(0, 0, 1, 0deg);
   --portrait-press: 1;
   --portrait-half: 2px;
   position: relative;
@@ -677,7 +677,8 @@ h3 {
   outline: none;
   transform:
     rotateX(var(--portrait-tilt-x))
-    rotateY(calc(var(--portrait-tilt-y) + var(--portrait-spin)))
+    rotateY(var(--portrait-tilt-y))
+    var(--portrait-orient)
     scale(var(--portrait-press));
   transform-style: preserve-3d;
   transition: transform 140ms ease-out;
@@ -713,7 +714,7 @@ h3 {
   border-radius: 50%;
   background: linear-gradient(90deg, #b9bec6 0%, #eef0f3 50%, #b9bec6 100%);
   opacity: var(--portrait-rim, 0);
-  transform: rotateY(90deg);
+  transform: rotateZ(var(--portrait-rim-angle, 0deg)) rotateY(90deg);
 }
 
 .portrait-face {
