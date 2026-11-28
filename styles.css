@@ -732,6 +732,49 @@ h3 {
   transition: box-shadow 200ms ease-out;
 }
 
+/* Gold edge light that follows the pointer: a crisp rim arc on the face plus
+   a soft halo just outside it, both centred on --portrait-glow-angle. */
+.portrait-front::after,
+.portrait-halo {
+  --gold-arc: conic-gradient(
+    from calc(var(--portrait-glow-angle, 0deg) - 70deg),
+    rgba(246, 190, 64, 0) 0deg,
+    rgba(246, 190, 64, 0.95) 52deg,
+    rgba(255, 240, 190, 1) 70deg,
+    rgba(246, 190, 64, 0.95) 88deg,
+    rgba(246, 190, 64, 0) 140deg
+  );
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gold-arc);
+  opacity: var(--portrait-glow, 0);
+  pointer-events: none;
+  transition: opacity 220ms ease-out;
+}
+
+.portrait-front::after {
+  inset: 0;
+  content: "";
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 2.5px));
+}
+
+.portrait-halo {
+  inset: -9px;
+  filter: blur(5px);
+  transform: translateZ(calc(var(--portrait-half) - 0.5px));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 16px), #000 calc(100% - 9px), transparent 100%);
+  mask: radial-gradient(closest-side, transparent calc(100% - 16px), #000 calc(100% - 9px), transparent 100%);
+}
+
+.portrait-stage.is-spinning .portrait-front::after,
+.portrait-stage.is-spinning .portrait-halo {
+  opacity: 0;
+  transition-duration: 120ms;
+}
+
 .portrait-ring:hover .portrait-front {
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.05),

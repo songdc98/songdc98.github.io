@@ -477,6 +477,7 @@ function resetPortraitInteraction() {
   portraitRing.style.setProperty("--portrait-shadow-y", "7px");
   portraitRing.style.setProperty("--portrait-tilt-x", "0deg");
   portraitRing.style.setProperty("--portrait-tilt-y", "0deg");
+  portraitRing.style.setProperty("--portrait-glow", "0");
   portraitRing.classList.remove("is-pressed");
 }
 
@@ -626,6 +627,13 @@ if (portraitRing && portraitStage) {
     portraitRing.style.setProperty("--portrait-shadow-y", `${(7 - normalizedY * 2).toFixed(2)}px`);
     portraitRing.style.setProperty("--portrait-tilt-x", `${(-normalizedY * 5.5).toFixed(2)}deg`);
     portraitRing.style.setProperty("--portrait-tilt-y", `${(normalizedX * 5.5).toFixed(2)}deg`);
+
+    // Gold edge light on the side nearest the pointer, brighter towards the rim.
+    const reach = Math.hypot(normalizedX, normalizedY);
+    const glowAngle = (Math.atan2(normalizedX, -normalizedY) * 180) / Math.PI;
+    const glow = Math.min(1, Math.max(0, (reach - 0.2) / 0.6));
+    portraitRing.style.setProperty("--portrait-glow-angle", `${glowAngle.toFixed(1)}deg`);
+    portraitRing.style.setProperty("--portrait-glow", glow.toFixed(3));
   });
 
   portraitRing.addEventListener("pointerdown", (event) => {
