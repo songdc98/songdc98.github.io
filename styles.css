@@ -738,11 +738,11 @@ h3 {
 .portrait-halo {
   --gold-arc: conic-gradient(
     from calc(var(--portrait-glow-angle, 0deg) - 70deg),
-    rgba(246, 190, 64, 0) 0deg,
-    rgba(246, 190, 64, 0.95) 52deg,
-    rgba(255, 240, 190, 1) 70deg,
-    rgba(246, 190, 64, 0.95) 88deg,
-    rgba(246, 190, 64, 0) 140deg
+    rgba(255, 206, 84, 0) 0deg,
+    rgba(255, 206, 84, 0.95) 50deg,
+    rgba(255, 246, 214, 1) 70deg,
+    rgba(255, 206, 84, 0.95) 90deg,
+    rgba(255, 206, 84, 0) 140deg
   );
   position: absolute;
   border-radius: 50%;
