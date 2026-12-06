@@ -33,9 +33,9 @@ const translations = {
     "about.kicker": "Research focus",
     "about.title": "Foundation Models.<br>Linear Attention.<br>Long-Context Modeling.<br>Efficient Inference.",
     "about.p1":
-      "I am a Ph.D. student in Electrical and Computer Engineering at <a class=\"direction-link\" href=\"https://www.gmu.edu/\" target=\"_blank\" rel=\"noreferrer\">George Mason University</a>, advised by <a class=\"direction-link\" href=\"https://mason.gmu.edu/~xwang64/index.html\" target=\"_blank\" rel=\"noreferrer\">Prof. Xuan Wang</a>. I study how language models can <strong>retain and retrieve useful information over long sequences</strong> while keeping computation manageable.",
+      "I am a Ph.D. student in Electrical and Computer Engineering at <a class=\"direction-link\" href=\"https://www.gmu.edu/\" target=\"_blank\" rel=\"noreferrer\">George Mason University</a>, advised by <a class=\"direction-link\" href=\"https://mason.gmu.edu/~xwang64/index.html\" target=\"_blank\" rel=\"noreferrer\">Prof. Xuan Wang</a>.",
     "about.p2":
-      "My current research tackles the fundamental memory–recall trade-off in long-context language models. Built on Kimi Delta Attention (KDA), my current work replaces the floating-point KV cache with a compact symbolic memory (&lt; 10 B/tok) that stores raw tokens and retrieves context on demand, enabling <strong>exact recall over billion-token contexts</strong>. It consistently outperforms prior linear-attention and hybrid baselines across language modeling, knowledge, comprehension, and reasoning. Paired with custom GPU kernels and lossless speculative decoding driven by the memory itself, it makes inference faster rather than slower.",
+      "My current research tackles the <strong>fundamental memory–recall trade-off in long-context language models</strong>. Built on Kimi Delta Attention (KDA), my current work replaces the floating-point KV cache with a compact symbolic memory (&lt; 10 B/tok) that stores raw tokens and retrieves context on demand, enabling <strong>exact recall over billion-token contexts</strong>. It consistently outperforms prior linear-attention and hybrid baselines across language modeling, knowledge, comprehension, and reasoning. Custom GPU kernels, together with lossless speculative decoding driven by the memory itself, also make inference faster. The paper and code will be released in February 2027.",
     "areas.kicker": "Research directions",
     "areas.agent.title": "Efficient Recurrent Inference",
     "areas.agent.body":
@@ -173,9 +173,9 @@ const translations = {
     "about.kicker": "研究主线",
     "about.title": "基础模型。<br>线性注意力。<br>长上下文建模。<br>高效推理。",
     "about.p1":
-      "我是<a class=\"direction-link\" href=\"https://www.gmu.edu/\" target=\"_blank\" rel=\"noreferrer\">乔治梅森大学</a>电子与计算机工程博士研究生，导师为 <a class=\"direction-link\" href=\"https://mason.gmu.edu/~xwang64/index.html\" target=\"_blank\" rel=\"noreferrer\">Xuan Wang 教授</a>。我的研究关注语言模型如何在计算成本可控的条件下，<strong>保留并检索长序列中的有用信息</strong>。",
+      "我是<a class=\"direction-link\" href=\"https://www.gmu.edu/\" target=\"_blank\" rel=\"noreferrer\">乔治梅森大学</a>电子与计算机工程博士研究生，导师为 <a class=\"direction-link\" href=\"https://mason.gmu.edu/~xwang64/index.html\" target=\"_blank\" rel=\"noreferrer\">Xuan Wang 教授</a>。",
     "about.p2":
-      "我的研究着眼于长上下文语言模型中根本性的“记忆–召回”权衡。这项工作以 Kimi Delta Attention（KDA）为基础，用一块紧凑的符号记忆（每个 token 不到 10 字节）取代浮点 KV 缓存：它保存原始 token，并按需检索上下文，从而<strong>在十亿 token 级的上下文中实现精确召回</strong>。在语言建模、知识、阅读理解与推理任务上，它稳定优于以往的线性注意力和混合架构基线。配合定制的 GPU 内核，以及由这块记忆本身驱动的无损推测解码，它让推理更快，而不是更慢。",
+      "我的研究着眼于<strong>长上下文语言模型中根本性的“记忆–召回”权衡</strong>。这项工作以 Kimi Delta Attention（KDA）为基础，用一块紧凑的符号记忆（每个 token 不到 10 字节）取代浮点 KV 缓存：它保存原始 token，并按需检索上下文，从而<strong>在十亿 token 级的上下文中实现精确召回</strong>。在语言建模、知识、阅读理解与推理任务上，它稳定优于以往的线性注意力和混合架构基线。定制的 GPU 内核，加上由这块记忆本身驱动的无损推测解码，还让推理速度更快。论文和代码将于 2027 年 2 月公开。",
     "areas.kicker": "研究方向",
     "areas.agent.title": "高效递归推理",
     "areas.agent.body":
