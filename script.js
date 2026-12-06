@@ -35,7 +35,9 @@ const translations = {
     "about.p1":
       "I am a Ph.D. student in Electrical and Computer Engineering at <a class=\"direction-link\" href=\"https://www.gmu.edu/\" target=\"_blank\" rel=\"noreferrer\">George Mason University</a>, advised by <a class=\"direction-link\" href=\"https://mason.gmu.edu/~xwang64/index.html\" target=\"_blank\" rel=\"noreferrer\">Prof. Xuan Wang</a>.",
     "about.p2":
-      "My current research tackles the <strong>fundamental memory–recall trade-off in long-context language models</strong>. Built on Kimi Delta Attention (KDA), my current work replaces the floating-point KV cache with a compact symbolic memory (&lt; 10 B/tok) that stores raw tokens and retrieves context on demand, enabling <strong>exact recall over billion-token contexts</strong>. It consistently outperforms prior linear-attention and hybrid baselines across language modeling, knowledge, comprehension, and reasoning. Custom GPU kernels, together with lossless speculative decoding driven by the memory itself, also make inference faster. The paper and code will be released in February 2027.",
+      "My current research tackles the <strong>fundamental memory–recall trade-off in long-context language models</strong>. Built on Kimi Delta Attention (KDA), my current work replaces the floating-point KV cache with a compact symbolic memory (&lt; 10 B/tok) that stores raw tokens and retrieves context on demand, enabling <strong>exact recall over billion-token contexts</strong>.",
+    "about.p3":
+      "It <strong>consistently outperforms</strong> prior linear-attention and hybrid baselines across language modeling, knowledge, comprehension, and reasoning. Custom GPU kernels, together with lossless speculative decoding driven by the memory itself, also <strong>make inference faster</strong>. The paper and code will be released in <strong>February 2027</strong>.",
     "skills.kicker": "Skills",
     "skills.title": "Methods & engineering",
     "skills.dl.title": "Model Training",
@@ -166,7 +168,9 @@ const translations = {
     "about.p1":
       "我是<a class=\"direction-link\" href=\"https://www.gmu.edu/\" target=\"_blank\" rel=\"noreferrer\">乔治梅森大学</a>电子与计算机工程博士研究生，导师为 <a class=\"direction-link\" href=\"https://mason.gmu.edu/~xwang64/index.html\" target=\"_blank\" rel=\"noreferrer\">Xuan Wang 教授</a>。",
     "about.p2":
-      "我的研究着眼于<strong>长上下文语言模型中根本性的“记忆–召回”权衡</strong>。这项工作以 Kimi Delta Attention（KDA）为基础，用一块紧凑的符号记忆（每个 token 不到 10 字节）取代浮点 KV 缓存：它保存原始 token，并按需检索上下文，从而<strong>在十亿 token 级的上下文中实现精确召回</strong>。在语言建模、知识、阅读理解与推理任务上，它稳定优于以往的线性注意力和混合架构基线。定制的 GPU 内核，加上由这块记忆本身驱动的无损推测解码，还让推理速度更快。论文和代码将于 2027 年 2 月公开。",
+      "我的研究着眼于<strong>长上下文语言模型中根本性的“记忆–召回”权衡</strong>。这项工作以 Kimi Delta Attention（KDA）为基础，用一块紧凑的符号记忆（每个 token 不到 10 字节）取代浮点 KV 缓存：它保存原始 token，并按需检索上下文，从而<strong>在十亿 token 级的上下文中实现精确召回</strong>。",
+    "about.p3":
+      "在语言建模、知识、阅读理解与推理任务上，它<strong>稳定优于</strong>以往的线性注意力和混合架构基线。定制的 GPU 内核，加上由这块记忆本身驱动的无损推测解码，还<strong>让推理速度更快</strong>。论文和代码将于 <strong>2027 年 2 月</strong>公开。",
     "skills.kicker": "技能",
     "skills.title": "研究方法与工程能力",
     "skills.dl.title": "模型训练",
