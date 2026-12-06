@@ -5,7 +5,7 @@ const translations = {
       "Dachuan Song, Ph.D. student at George Mason University, working on foundation models, linear attention, long-context modeling, and efficient inference.",
     "language.button": "中文",
     "language.aria": "Switch to Chinese",
-    "easterEgg.coinLabel": "Hidden contact easter egg",
+    "easterEgg.coinLabel": "Show WeChat QR code",
     "easterEgg.dialogLabel": "WeChat QR code",
     "easterEgg.closeLabel": "Close WeChat QR code",
     "easterEgg.qrAlt": "WeChat QR code for Dachuan Song",
@@ -16,7 +16,7 @@ const translations = {
     "nav.contact": "Contact",
     "hero.eyebrow": "Foundation Models · Linear Attention · Long Context · Efficient Inference",
     "hero.lead":
-      "I build efficient long-context foundation models: linear-attention architectures that recall exactly across billion-token inputs at under 10 bytes of memory per token. My <strong>NeurIPS 2026</strong> work makes one training run serve multiple inference budgets.",
+      "I build efficient long-context foundation models: linear-attention architectures that recall exactly across billion-token inputs at under 10 bytes of memory per token.<br>My first-author <strong>NeurIPS 2026</strong> work makes one training run serve multiple inference budgets.",
     "hero.availability": "Seeking Summer 2027 research internships in the U.S.",
     "hero.linksLabel": "Profile links",
     "links.email": "Email",
@@ -136,7 +136,7 @@ const translations = {
       "宋大川，乔治梅森大学博士研究生，研究基础模型、线性注意力、长上下文建模与高效推理。",
     "language.button": "EN",
     "language.aria": "Switch to English",
-    "easterEgg.coinLabel": "隐藏联系彩蛋",
+    "easterEgg.coinLabel": "显示微信二维码",
     "easterEgg.dialogLabel": "微信二维码",
     "easterEgg.closeLabel": "关闭微信二维码",
     "easterEgg.qrAlt": "Dachuan Song 的微信二维码",
@@ -147,7 +147,7 @@ const translations = {
     "nav.contact": "联系",
     "hero.eyebrow": "基础模型 · 线性注意力 · 长上下文建模 · 高效推理",
     "hero.lead":
-      "我研究高效的长上下文基础模型：基于线性注意力的架构，在十亿 token 级的输入中精确召回，而每个 token 只占不到 10 字节内存。我的论文已被 <strong>NeurIPS 2026</strong> 主会接收，实现一次训练、多档推理预算下的模型部署。",
+      "我研究高效的长上下文基础模型：基于线性注意力的架构，在十亿 token 级的输入中精确召回，而每个 token 只占不到 10 字节内存。<br>我的第一作者论文已被 <strong>NeurIPS 2026</strong> 主会接收，实现一次训练、多档推理预算下的模型部署。",
     "hero.availability": "正在寻找美国 2027 年暑期研究实习。",
     "hero.linksLabel": "个人链接",
     "links.email": "邮箱",
@@ -272,7 +272,6 @@ const emailCopyButtons = document.querySelectorAll("[data-copy-email]");
 const portraitRing = document.querySelector(".portrait-ring");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let currentLanguage = "en";
-let coinClickCount = 0;
 const emailFeedbackTimers = new WeakMap();
 let emailPopover;
 let emailPopoverTimer;
@@ -664,11 +663,6 @@ if (coinEasterEgg && wechatDialog) {
       return;
     }
 
-    coinClickCount += 1;
-
-    if (coinClickCount < 5) return;
-
-    coinClickCount = 0;
     if (typeof wechatDialog.show === "function") {
       wechatDialog.show();
     } else {
@@ -691,10 +685,6 @@ if (coinEasterEgg && wechatDialog) {
     if (event.key !== "Escape" || !wechatDialog.open) return;
     event.preventDefault();
     closeWechatDialog();
-  });
-
-  wechatDialog.addEventListener("close", () => {
-    coinClickCount = 0;
   });
 }
 
