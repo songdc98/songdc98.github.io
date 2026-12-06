@@ -130,7 +130,7 @@
         </div>
         <div class="section-body">
           <p data-i18n-html="about.p1">I am a Ph.D. student in Electrical and Computer Engineering at <a class="direction-link" href="https://www.gmu.edu/" target="_blank" rel="noreferrer">George Mason University</a>, advised by <a class="direction-link" href="https://mason.gmu.edu/~xwang64/index.html" target="_blank" rel="noreferrer">Prof. Xuan Wang</a>. I study how language models can <strong>retain and retrieve useful information over long sequences</strong> while keeping computation manageable.</p>
-          <p data-i18n-html="about.p2">My current work builds on Kimi Delta Attention (KDA), a linear-attention layer. I am adding a compact symbolic memory that stores tokens exactly, so the model can recall details and <strong>reason over billion-token contexts</strong>. I am also writing GPU kernels and lossless speculative decoding so that this memory makes inference faster, not slower.</p>
+          <p data-i18n-html="about.p2">My current research tackles the fundamental memory–recall trade-off in long-context language models. Built on Kimi Delta Attention (KDA), my current work replaces the floating-point KV cache with a compact symbolic memory (&lt; 10 B/tok) that stores raw tokens and retrieves context on demand, enabling <strong>exact recall over billion-token contexts</strong>. It consistently outperforms prior linear-attention and hybrid baselines across language modeling, knowledge, comprehension, and reasoning. Paired with custom GPU kernels and lossless speculative decoding driven by the memory itself, it makes inference faster rather than slower.</p>
         </div>
       </section>
 
@@ -330,7 +330,7 @@
           <h2 data-i18n="education.title">Education &amp; research service</h2>
           <a
             class="cv-link"
-            href="./assets/Dachuan_Song_CV.pdf?v=cv-many-20261126"
+            href="./assets/Dachuan_Song_CV.pdf?v=cv-current-work-20261206"
             target="_blank"
             rel="noreferrer"
             data-i18n="education.cv"
@@ -400,6 +400,6 @@
       <p class="copyright">© <span id="year"></span> Dachuan Song.</p>
     </footer>
 
-    <script src="./script.js?v=keywords-la-20261206"></script>
+    <script src="./script.js?v=current-work-20261206"></script>
   </body>
 </html>
