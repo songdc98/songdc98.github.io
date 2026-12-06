@@ -2,7 +2,7 @@ const translations = {
   en: {
     "meta.title": "Dachuan Song | AI Research & Engineering",
     "meta.description":
-      "Dachuan Song, Ph.D. student at George Mason University. First-author NeurIPS 2026 research on foundation models, linear attention, long-context modeling, and efficient inference.",
+      "Dachuan Song, Ph.D. student at George Mason University, working on foundation models, linear attention, long-context modeling, and efficient inference.",
     "language.button": "中文",
     "language.aria": "Switch to Chinese",
     "easterEgg.coinLabel": "Hidden contact easter egg",
@@ -16,7 +16,7 @@ const translations = {
     "nav.contact": "Contact",
     "hero.eyebrow": "Foundation Models · Linear Attention · Long Context · Efficient Inference",
     "hero.lead":
-      "I build efficient long-context foundation models: linear-attention architectures that recall exactly across billion-token inputs at under 10 bytes of memory per token. My first-author <strong>NeurIPS 2026</strong> work makes one training run serve multiple inference budgets.",
+      "I build efficient long-context foundation models: linear-attention architectures that recall exactly across billion-token inputs at under 10 bytes of memory per token. My <strong>NeurIPS 2026</strong> work makes one training run serve multiple inference budgets.",
     "hero.availability": "Seeking Summer 2027 research internships in the U.S.",
     "hero.linksLabel": "Profile links",
     "links.email": "Email",
@@ -72,7 +72,7 @@ const translations = {
     "publications.sketchops.keywords":
       "SketchOps · Mergeable memory · Long‑context aggregation",
     "publications.es.type": "Conference Paper",
-    "publications.es.venue": "First author · Accepted poster",
+    "publications.es.venue": "Accepted poster",
     "publications.es.badge": "<span class=\"neurips-year\">NeurIPS 2026</span><span class=\"neurips-track\">Main Track</span>",
     "publications.es.title": "Elastic Spectral State Space Models for Train-Once Budgeted Inference",
     "publications.es.summary":
@@ -133,7 +133,7 @@ const translations = {
   zh: {
     "meta.title": "Dachuan Song | AI 研究与工程",
     "meta.description":
-      "宋大川，乔治梅森大学博士研究生。以第一作者身份获 NeurIPS 2026 主会接收，研究基础模型、线性注意力、长上下文建模与高效推理。",
+      "宋大川，乔治梅森大学博士研究生，研究基础模型、线性注意力、长上下文建模与高效推理。",
     "language.button": "EN",
     "language.aria": "Switch to English",
     "easterEgg.coinLabel": "隐藏联系彩蛋",
@@ -147,7 +147,7 @@ const translations = {
     "nav.contact": "联系",
     "hero.eyebrow": "基础模型 · 线性注意力 · 长上下文建模 · 高效推理",
     "hero.lead":
-      "我研究高效的长上下文基础模型：基于线性注意力的架构，在十亿 token 级的输入中精确召回，而每个 token 只占不到 10 字节内存。我的第一作者论文已被 <strong>NeurIPS 2026</strong> 主会接收，实现一次训练、多档推理预算下的模型部署。",
+      "我研究高效的长上下文基础模型：基于线性注意力的架构，在十亿 token 级的输入中精确召回，而每个 token 只占不到 10 字节内存。我的论文已被 <strong>NeurIPS 2026</strong> 主会接收，实现一次训练、多档推理预算下的模型部署。",
     "hero.availability": "正在寻找美国 2027 年暑期研究实习。",
     "hero.linksLabel": "个人链接",
     "links.email": "邮箱",
@@ -203,7 +203,7 @@ const translations = {
     "publications.sketchops.keywords":
       "SketchOps · 可合并记忆 · 长上下文聚合",
     "publications.es.type": "会议论文",
-    "publications.es.venue": "第一作者 · 已接收 · 海报展示",
+    "publications.es.venue": "已接收 · 海报展示",
     "publications.es.badge": "<span class=\"neurips-year\">NeurIPS 2026</span><span class=\"neurips-track\">Main Track</span>",
     "publications.es.title": "可一次训练并按预算导出的弹性谱状态空间模型",
     "publications.es.summary":
